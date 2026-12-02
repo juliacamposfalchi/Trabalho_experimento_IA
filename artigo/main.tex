@@ -1,0 +1,520 @@
+% ------------------------------------------------------------------------
+% Artigo no padrao ABNT (NBR 6022) com abnTeX2.
+% Compilado e conferido com Tectonic (XeLaTeX). No Overleaf, usar XeLaTeX ou pdfLaTeX (pdfLaTeX nao foi testado).
+% ------------------------------------------------------------------------
+\documentclass[article,12pt,oneside,a4paper,english,brazil,sumario=tradicional]{abntex2}
+
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[alf,abnt-emphasize=bf,abnt-etal-list=3]{abntex2cite}
+
+% ---- Numeros do fluxo PRISMA (atualizar aqui quando novas bases forem incluidas) ----
+\newcommand{\nIdent}{442}        % registros identificados nas bases
+\newcommand{\nDup}{82}           % duplicados removidos
+\newcommand{\nTriados}{360}      % registros triados por titulo
+\newcommand{\nExclTri}{272}      % excluidos na triagem
+\newcommand{\nAval}{88}          % avaliados em detalhe (bases)
+\newcommand{\nExclAval}{83}      % excluidos apos avaliacao (bases)
+\newcommand{\nInclBase}{5}      % incluidos vindos das bases
+\newcommand{\nOutras}{5}        % relatos de outras fontes avaliados
+\newcommand{\nExclOutras}{1}    % excluidos de outras fontes
+\newcommand{\nInclOutras}{4}    % incluidos de outras fontes
+\newcommand{\nIncl}{9}          % total de estudos incluidos
+
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1.tex }\makeatother
+
+% ---- Quadros (ABNT distingue quadro de tabela) ----
+\newcommand{\quadroname}{Quadro}
+\newcommand{\listofquadrosname}{Lista de quadros}
+\newfloat{quadro}{loq}{\quadroname}
+\newlistof{listofquadros}{loq}{\listofquadrosname}
+\newlistentry{quadro}{loq}{0}
+\renewcommand{\cftquadroname}{\quadroname\space}
+\renewcommand*{\cftquadroaftersnum}{\hfill--\hfill}
+\setlength{\cftbeforefigureskip}{0pt}
+\setlength{\cftbeforesectionskip}{2pt}
+\setlength{\cftbeforesubsectionskip}{0pt}
+\setlength{\cftbeforetableskip}{0pt}
+\setlength{\cftbeforequadroskip}{0pt}
+
+\titulo{Comparação de ferramentas de OCR de código aberto em CPU para documentos em português: erro de caracteres, erro de palavras e robustez a degradações}
+\tituloestrangeiro{Comparison of open-source OCR tools on CPU for Portuguese documents: character error, word error and robustness to degradations}
+\autor{Julia Campos Colacino Falchi\thanks{Instituto de Pesquisas Tecnológicas do Estado de São Paulo (IPT), São Paulo, SP, Brasil. E-mail: julia.falchi@ensino.ipt.br.}
+\and Kamilla Louise Ferreira Reche\thanks{Instituto de Pesquisas Tecnológicas do Estado de São Paulo (IPT), São Paulo, SP, Brasil. E-mail: kamilla.reche@ensino.ipt.br.}
+\and Paulo Ricardo Pereira\thanks{Instituto de Pesquisas Tecnológicas do Estado de São Paulo (IPT), São Paulo, SP, Brasil. E-mail: paulo.pereira@ensino.ipt.br.}}
+\local{São Paulo}
+\data{2026}
+
+\definecolor{blue}{RGB}{41,5,195}
+\makeatletter
+\hypersetup{
+  pdftitle={\@title},
+  pdfauthor={Falchi, Reche e Pereira},
+  pdfsubject={Comparação de ferramentas de OCR em CPU},
+  pdfkeywords={OCR, CER, WER, Tesseract, EasyOCR, PaddleOCR, docTR},
+  colorlinks=true, linkcolor=black, citecolor=black, filecolor=black, urlcolor=black,
+  bookmarksdepth=4}
+\makeatother
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\SingleSpacing
+\renewcommand{\arraystretch}{1.08}
+
+\begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+
+\maketitle
+
+\begin{resumoumacoluna}
+A escolha de uma ferramenta de reconhecimento óptico de caracteres (OCR) de código aberto depende do tipo de documento e do custo computacional, e são raras as comparações em português que relatam taxas de erro de caracteres (CER) e de palavras (WER) em máquinas sem GPU. Este trabalho comparou o Tesseract, o EasyOCR, o PaddleOCR e o docTR em 40 páginas em português do DharmaOCR-Benchmark, na condição original e sob ruído gaussiano, ruído sal e pimenta, rotação de 5 graus e redução de resolução, o que totalizou 800 execuções em CPU. A análise empregou intervalos de confiança por \textit{bootstrap} e testes de Wilcoxon pareados, e foi precedida por uma revisão da literatura conduzida segundo o PRISMA 2020, que incluiu nove estudos comparativos. Na condição original, o Tesseract obteve o menor CER médio (0,168) e o EasyOCR o maior (0,251), e o PaddleOCR teve WER menor que o do EasyOCR (0,315 contra 0,514), sem diferença de CER. A rotação elevou o CER do EasyOCR a 0,740 e o do docTR a 0,669, contra 0,335 no Tesseract e 0,291 no PaddleOCR. A mediana do tempo por página foi de 2,1 s no Tesseract e de 57,7 s no PaddleOCR. Os resultados valem para uma amostra pequena, uma única máquina e configurações padrão.
+
+\vspace{\onelineskip}
+\noindent
+\textbf{Palavras-chave}: reconhecimento óptico de caracteres; taxa de erro de caracteres; robustez a degradações; documentos em português; avaliação comparativa.
+\end{resumoumacoluna}
+
+\renewcommand{\resumoname}{Abstract}
+\begin{resumoumacoluna}
+\begin{otherlanguage*}{english}
+Choosing an open-source optical character recognition (OCR) tool depends on document type and computational cost, and few comparisons in Portuguese report character and word error rates (CER and WER) on machines without a GPU. This study compared Tesseract, EasyOCR, PaddleOCR and docTR on 40 Portuguese pages from the DharmaOCR-Benchmark, in the original condition and under Gaussian noise, salt-and-pepper noise, 5-degree rotation and resolution reduction, for a total of 800 CPU runs. The analysis used bootstrap confidence intervals and paired Wilcoxon tests, and was preceded by a literature review conducted according to PRISMA 2020, which included nine comparative studies. In the original condition, Tesseract had the lowest mean CER (0.168) and EasyOCR the highest (0.251), and PaddleOCR had a lower WER than EasyOCR (0.315 versus 0.514), with no difference in CER. Rotation raised the CER of EasyOCR to 0.740 and that of docTR to 0.669, against 0.335 for Tesseract and 0.291 for PaddleOCR. The median time per page was 2.1 s for Tesseract and 57.7 s for PaddleOCR. The results hold for a small sample, a single machine and default settings.
+
+\vspace{\onelineskip}
+\noindent
+\textbf{Keywords}: optical character recognition; character error rate; robustness to degradation; Portuguese documents; benchmark.
+\end{otherlanguage*}
+\end{resumoumacoluna}
+
+% ---- Listas e sumario ----
+\pdfbookmark[1]{\listfigurename}{lof}
+\listoffigures*
+\pdfbookmark[1]{\listofquadrosname}{loq}
+\listofquadros*
+\pdfbookmark[1]{\listtablename}{lot}
+\listoftables*
+
+\pretextualchapter{Lista de abreviaturas e siglas}
+\begin{symbols}
+  \setlength{\itemsep}{-3pt}
+  \item[CER] \textit{Character Error Rate} (taxa de erro de caracteres)
+  \item[CPU] \textit{Central Processing Unit} (unidade central de processamento)
+  \item[GPU] \textit{Graphics Processing Unit} (unidade de processamento gráfico)
+  \item[IC95\%] Intervalo de confiança de 95\%
+  \item[NED] \textit{Normalized Edit Distance} (distância de edição normalizada)
+  \item[OCR] \textit{Optical Character Recognition} (reconhecimento óptico de caracteres)
+  \item[PRISMA] \textit{Preferred Reporting Items for Systematic Reviews and Meta-Analyses}
+  \item[WER] \textit{Word Error Rate} (taxa de erro de palavras)
+\end{symbols}
+
+\pdfbookmark[1]{\contentsname}{toc}
+\tableofcontents*
+
+\textual
+
+% ========================================================================
+\section{Introdução}
+% ========================================================================
+
+O reconhecimento óptico de caracteres (\textit{Optical Character Recognition}, OCR) converte a imagem de um documento em texto passível de busca, edição e análise. Em serviços públicos e em organizações privadas, grande parte dos documentos ainda circula em papel ou em imagens digitalizadas, de modo que a qualidade da extração de texto condiciona etapas posteriores, como a indexação, a consulta e a auditoria \cite{kapelinski2026,sarmanho2026}. Para o português, esse problema permanece pouco explorado, apesar do número de falantes da língua \cite{santos2023ester}.
+
+A escolha da ferramenta, entretanto, não é trivial. Existem motores de código aberto de gerações distintas, como o Tesseract \cite{smith2007}, o EasyOCR \cite{jaided2024easyocr}, o PaddleOCR \cite{du2020ppocr,cui2025paddleocr} e o docTR \cite{mindee2021doctr}, que diferem na arquitetura, no custo computacional e na sensibilidade à qualidade da imagem. Os estudos comparativos disponíveis não convergem quanto à melhor ferramenta. Em rótulos de embalagens fotografados, o Tesseract obteve o menor erro e o menor tempo entre quatro ferramentas \cite{nagayi2025}, ao passo que, na leitura de placas a distância, foi o pior de quatro motores \cite{feng2026} e, em matrículas de imóveis brasileiras, teve o maior erro entre três ferramentas abertas \cite{sarmanho2026}.
+
+Para o português do Brasil, o trabalho mais próximo é o de \citeonline{kapelinski2026}, que compararam 14 motores abertos em formulários, documentos de identidade, prosa limpa e páginas degradadas, e mediram o custo de execução local. Os autores observaram que nenhuma classe de motor vence em todos os tipos de documento e que os motores clássicos perdem muito desempenho diante de ruído impulsivo e de rotação. Esse estudo, contudo, relata a distância de edição normalizada e a recuperação de valores de campo, e não as taxas de erro de caracteres (\textit{Character Error Rate}, CER) e de palavras (\textit{Word Error Rate}, WER), métricas usuais na avaliação de OCR \cite{neudecker2021}. Além disso, os modelos de visão e linguagem foram executados em GPU, ao passo que muitas instituições dispõem apenas de CPU.
+
+Diante desse contexto, torna-se pertinente comparar, em cenário restrito a CPU, quatro ferramentas de OCR de código aberto na extração de texto de páginas em português, por meio de CER e WER, e verificar se degradações controladas da imagem alteram essa comparação. O presente trabalho posiciona-se como replicação parcial e extensão de \citeonline{kapelinski2026}, ao adotar outras métricas, outro conjunto de dados, execução apenas em CPU e testes estatísticos pareados com correção para comparações múltiplas.
+
+\subsection{Hipóteses, questões de pesquisa e objetivos}
+
+Parte-se da hipótese de que, em CPU e com configurações padrão, as ferramentas avaliadas não apresentam desempenho equivalente na extração de texto de páginas em português, e de que esse desempenho é afetado de forma desigual por degradações da imagem. Essa hipótese desdobra-se em duas:
+
+\begin{itemize}
+  \item[H1.] Em páginas sem degradação, o Tesseract e o PaddleOCR apresentam CER e WER menores que os do EasyOCR.
+  \item[H2.] A rotação da imagem aumenta o CER e o WER do Tesseract e do EasyOCR em magnitude maior do que no PaddleOCR.
+\end{itemize}
+
+A questão principal que orienta o estudo é: como se comparam, em CER e WER, o Tesseract, o EasyOCR, o PaddleOCR e o docTR na extração de texto de páginas de documentos em português, executados em CPU, e em que medida degradações controladas da imagem alteram essa comparação? Dela decorrem as seguintes questões derivadas:
+
+\begin{alineas}
+  \item que diferenças de CER e WER existem entre as ferramentas em páginas sem degradação?
+  \item como o ruído gaussiano, o ruído sal e pimenta, a rotação e a redução de resolução alteram o CER e o WER de cada ferramenta?
+  \item a perda de desempenho entre a condição original e as degradadas é equivalente entre as ferramentas?
+  \item qual é o tempo de processamento por página de cada ferramenta em CPU?
+  \item o desempenho em documentos jurídicos difere do observado nos demais documentos da amostra?
+\end{alineas}
+
+O objetivo geral é comparar o desempenho do Tesseract, do EasyOCR, do PaddleOCR e do docTR, executados em CPU, na extração de texto de páginas de documentos em português, por meio de CER e WER, em condições original e degradadas, de forma reprodutível. Os objetivos específicos são: (a) levantar, por revisão da literatura, os estudos que comparam ferramentas de OCR com métricas quantitativas; (b) selecionar uma amostra de páginas impressas do DharmaOCR-Benchmark; (c) implementar um protocolo único, com versões fixas e a mesma normalização de texto para todas as ferramentas; (d) gerar degradações controladas, aplicadas à mesma imagem para todas as ferramentas; (e) calcular CER, WER e tempo por página, com intervalos de confiança e testes pareados; e (f) disponibilizar código, amostra e resultados em repositório público.
+
+O estudo não avalia reconhecimento de texto manuscrito, modelos de visão e linguagem, execução em GPU nem ajuste fino das ferramentas. A \autoref{sec:fund} apresenta os conceitos utilizados, a \autoref{sec:rsl} a revisão da literatura, a \autoref{sec:metodo} o método, a \autoref{sec:result} os resultados, a \autoref{sec:disc} a discussão e as limitações, e a \autoref{sec:concl} as conclusões.
+
+% ========================================================================
+\section{Fundamentação}\label{sec:fund}
+% ========================================================================
+
+\subsection{Ferramentas de OCR de código aberto}
+
+Um sistema de OCR para páginas inteiras combina, em geral, uma etapa de localização das regiões de texto e uma etapa de reconhecimento da sequência de caracteres de cada região. O Tesseract tem origem em um protótipo da Hewlett-Packard avaliado nos testes anuais de acurácia da Universidade de Nevada, e sua arquitetura clássica baseia-se na localização de linhas e em classificadores adaptativos de caracteres \cite{smith2007}. As versões atuais empregam um reconhecedor de linhas baseado em redes recorrentes, distribuído com modelos por idioma \cite{tesseract2025}.
+
+As demais ferramentas avaliadas seguem o desenho em dois estágios com redes neurais. O EasyOCR combina o detector CRAFT, que localiza o texto por regiões de caracteres e pela afinidade entre caracteres vizinhos \cite{baek2019craft}, com um reconhecedor da família CRNN, que integra extração de características, modelagem de sequência e transcrição em uma única rede treinável de ponta a ponta \cite{shi2017crnn}. O docTR utiliza, por padrão na versão avaliada, o detector FAST \cite{chen2021fast} e também um reconhecedor CRNN \cite{mindee2021doctr}. O PaddleOCR implementa a família PP-OCR, cujo fluxo reúne um detector de texto, um classificador de direção e um reconhecedor \cite{du2020ppocr}, e cuja versão 3.0 incorporou os modelos PP-OCRv5 \cite{cui2025paddleocr}. Cabe observar que o CRAFT, o CRNN e o FAST foram propostos e avaliados em texto de cenas naturais, e não em páginas digitalizadas.
+
+\subsection{Métricas de avaliação}
+
+A avaliação de OCR por comparação com uma transcrição de referência remonta aos testes do Information Science Research Institute, nos quais a acurácia de caracteres foi definida pelo número mínimo de inserções, remoções e substituições necessárias para corrigir a saída \cite{rice1995}. Esse número corresponde à distância de edição de \citeonline{levenshtein1966}. O CER e o WER decorrem dessa definição e figuram entre as métricas tratadas no levantamento de \citeonline{neudecker2021}:
+\begin{equation}\label{eq:cer}
+  \mathrm{CER} = \frac{S_c + D_c + I_c}{N_c}, \qquad \mathrm{WER} = \frac{S_p + D_p + I_p}{N_p},
+\end{equation}
+em que $S$, $D$ e $I$ são os números de substituições, remoções e inserções no alinhamento de menor custo entre a saída e a referência, em caracteres (índice $c$) ou em palavras (índice $p$), e $N$ é o tamanho da referência. Como as inserções entram no numerador, as duas taxas podem ultrapassar 1,0. O WER penaliza a palavra inteira por um único caractere errado e, por isso, é mais sensível que o CER a erros de acentuação e de segmentação.
+
+\subsection{Qualidade da imagem e degradações sintéticas}
+
+A dependência entre a acurácia do OCR e a qualidade da imagem é conhecida desde os testes de \citeonline{rice1995}, em que a redução da resolução de 300 para 200 pontos por polegada elevou o número de erros em 50\% a 200\%, conforme o tipo de documento, e em que 50\% a 60\% dos erros se concentraram nos 20\% de páginas de pior qualidade.
+
+Degradações sintéticas permitem variar um fator de cada vez sobre a mesma página, com a transcrição de referência preservada. Essa estratégia é adotada por ferramentas como o DocCreator, que oferece modelos de degradação de tinta, transparência do verso, desfoque e deformação do papel \cite{journet2017doccreator}, e pela partição híbrida da ESTER-Pt \cite{santos2023ester}. Os quatro fatores do presente estudo são mais simples que esses modelos e representam ruído de sensor, ruído impulsivo, desalinhamento na captura e digitalização em baixa resolução.
+
+% ========================================================================
+\section{Revisão da literatura}\label{sec:rsl}
+% ========================================================================
+
+\subsection{Protocolo de busca e seleção}
+
+A revisão seguiu as recomendações de relato do PRISMA 2020 \cite{page2021prisma}, com a adaptação usual para a computação \cite{kitchenham2007}. A pergunta que a orientou foi: como as ferramentas de OCR de código aberto se comparam em acurácia e custo computacional, em que materiais e idiomas e sob quais fatores de degradação?
+
+Foram consultadas duas bases. Na Web of Science (Coleção Principal), a busca foi realizada em 2 de dezembro de 2026, no campo de tópico (título, resumo e palavras-chave), com as três cadeias do \autoref{qua:strings}, e retornou 366 registros. No Portal de Periódicos da CAPES, três buscas com os termos OCR, os nomes das ferramentas e comparação ou avaliação, realizadas em 10 de novembro de 2026, tiveram os resultados exportados e somam 76 registros. As cadeias exatas dessas três buscas não foram registradas. A busca foi complementada por consultas não sistemáticas ao arXiv e à biblioteca digital da Sociedade Brasileira de Computação.
+
+\begin{quadro}[!tb]
+\caption{\label{qua:strings}Cadeias de busca utilizadas na Web of Science (período de 2018 a 2026)}
+\scriptsize
+\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|c|}
+\hline
+\textbf{N.} & \textbf{Cadeia de busca} & \textbf{Registros} \\ \hline
+A & \texttt{TS=(("optical character recognition" OR "text recognition" OR OCR) AND (Tesseract OR EasyOCR OR PaddleOCR OR "PP-OCR" OR docTR OR Surya OR TrOCR OR Kraken OR Calamari) AND (compar* OR benchmark* OR evaluat*))} & 239 \\ \hline
+B & \texttt{TS=(("optical character recognition" OR "document image*" OR "text recognition") AND (Portuguese OR Brazil*) AND (compar* OR benchmark* OR evaluat* OR accuracy OR "error rate"))} & 26 \\ \hline
+C & \texttt{TS=(("optical character recognition" OR OCR) AND (Tesseract OR EasyOCR OR PaddleOCR OR docTR) AND (nois* OR rotat* OR skew OR resolution OR degrad* OR robust*))} & 101 \\ \hline
+\end{tabularx}
+\fonte{Elaborado pelos autores (2026).}
+\end{quadro}
+
+Foram elegíveis os estudos publicados de 2018 a 2026, em inglês ou português, que relatassem a comparação de pelo menos duas das quatro ferramentas avaliadas neste trabalho, em texto impresso, e informassem a ferramenta de menor erro com o respectivo valor de CER, WER ou acurácia. Esses dois requisitos foram adotados para concentrar a síntese em um conjunto pequeno de estudos diretamente comparáveis ao experimento. Foram excluídos os estudos que propõem método, modelo, sistema ou conjunto de dados e usam as ferramentas apenas como componente ou base de comparação, os que comparam uma única ferramenta aberta com serviços comerciais ou modelos de linguagem, os centrados em manuscrito, os que não identificam as ferramentas no resumo, os que não comparam o reconhecimento, os que comparam menos de duas das quatro ferramentas e os que não informam valores por ferramenta.
+
+\subsection{Resultado da seleção}
+
+A \autoref{fig:prisma} resume o fluxo. Dos \nIdent{} registros das duas bases, \nTriados{} permaneceram após a remoção de \nDup{} duplicados. Os registros da Web of Science foram triados pelo título e pelo resumo, e os do Portal da CAPES, exportados sem resumo, pelo título. Foram excluídos \nExclTri{} registros que não relatavam comparação entre ferramentas de OCR. Os \nAval{} restantes foram avaliados em detalhe, pelo resumo e pelos metadados, e \nExclAval{} foram excluídos: 22 por proporem método, modelo, sistema ou conjunto de dados, 23 por não compararem duas ferramentas abertas, 4 por tratarem de manuscrito, 3 por não identificarem as ferramentas no resumo, 15 por não compararem o reconhecimento, 6 por compararem menos de duas das quatro ferramentas e 10 por não informarem a ferramenta de menor erro com valor numérico. Das outras fontes, foram avaliados \nOutras{} estudos, dos quais \nInclOutras{} foram incluídos. Ao todo, a revisão incluiu \nIncl{} estudos.
+
+\begin{figure}[!tb]
+\caption{\label{fig:prisma}Fluxo de seleção dos estudos, adaptado do PRISMA 2020}
+\centering
+\footnotesize
+\begin{tikzpicture}[
+  cx/.style={draw, rectangle, text width=4.9cm, align=center, minimum height=0.85cm, inner sep=2.5pt},
+  ex/.style={draw, rectangle, text width=4.3cm, align=left, minimum height=0.95cm, inner sep=3pt},
+  ar/.style={-{Latex[length=2mm]}},
+  node distance=0.32cm and 0.5cm]
+\node[cx] (id) {Registros identificados: \nIdent\\(Web of Science: 366; CAPES: 76)};
+\node[cx, below=of id] (tri) {Registros \mbox{triados}: \nTriados};
+\node[cx, below=of tri] (av) {Registros avaliados em detalhe: \nAval};
+\node[cx, below=of av] (ib) {Estudos incluídos vindos das bases: \nInclBase};
+\node[ex, right=of id] (dup) {Duplicados removidos: \nDup};
+\node[ex, right=of tri] (e1) {Excluídos na triagem: \nExclTri};
+\node[ex, right=of av] (e2) {Excluídos após avaliação: \nExclAval};
+\node[cx, text width=3.3cm, right=of dup] (of) {Estudos de outras fontes avaliados: \nOutras};
+\node[cx, text width=3.3cm] (eo) at (of |- e1) {Excluídos: \nExclOutras};
+\node[cx, text width=3.3cm] (io) at (of |- ib) {Incluídos de \mbox{outras} fontes: \nInclOutras};
+\node[cx, text width=6cm, below=0.6cm of ib, xshift=4.9cm] (tot) {\textbf{Estudos incluídos na revisão: \nIncl}};
+\draw[ar] (id) -- (tri); \draw[ar] (tri) -- (av); \draw[ar] (av) -- (ib);
+\draw[ar] (id) -- (dup); \draw[ar] (tri) -- (e1); \draw[ar] (av) -- (e2);
+\draw[ar] (of) -- (eo); \draw[ar] (eo) -- (io);
+\draw[ar] (ib.south) |- (tot.west); \draw[ar] (io.south) |- (tot.east);
+\end{tikzpicture}
+\fonte{Elaborada pelos autores (2026), com base em \citeonline{page2021prisma}.}
+\end{figure}
+
+\subsection{Síntese dos estudos incluídos}
+
+O \autoref{qua:sintese} reúne os nove estudos incluídos. Três características do conjunto se destacam. A primeira é o material: três estudos avaliam páginas de documentos digitalizados \cite{gomezrey2026,kapelinski2026,sarmanho2026}, e os demais tratam de rótulos e embalagens, placas, recibos e laudos fotografados. A segunda é o idioma: somente dois estudos avaliam documentos em português \cite{kapelinski2026,sarmanho2026}. A terceira é a ferramenta: o Tesseract aparece nos nove estudos, o EasyOCR em oito, o PaddleOCR em sete e o docTR em apenas dois.
+
+\begin{quadro}[!tb]
+\caption{\label{qua:sintese}Estudos comparativos incluídos na revisão}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{3.7cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Estudo} & \textbf{Ferramentas abertas comparadas} & \textbf{Material} & \textbf{Resultado relatado} \\ \hline
+\citeonline{neveditsin2025} & Tesseract, PaddleOCR, docTR, Surya e GOT-OCR 2.0 & Laudos clínicos fotografados & docTR (CER de 0,108); Tesseract com o maior erro (0,189) \\ \hline
+\citeonline{feng2026} & PaddleOCR, EasyOCR e Tesseract & Placas fotografadas de 1 a 7 m & PaddleOCR (0,917); Tesseract com a menor acurácia (0,380) \\ \hline
+\citeonline{garciaherrera2026} & Tesseract, EasyOCR e TrOCR & Placas de veículos & TrOCR (CER de 0,461); Tesseract com o maior erro (1,027) \\ \hline
+\citeonline{gomezrey2026} & Docling com Tesseract e com EasyOCR, entre 13 fluxos & Publicações acadêmicas em espanhol & Tesseract (89,06\% de acurácia de caracteres contra 85,39\%) \\ \hline
+\citeonline{kapelinski2026} & Tesseract, EasyOCR, docTR, RapidOCR, PaddleOCR e Surya & Formulários, identidades e páginas em português & Surya; rotação e ruído impulsivo derrubam os demais \\ \hline
+\citeonline{kasem2026} & Tesseract, EasyOCR e PaddleOCR & Recibos coreanos & PaddleOCR (CER de 15,84\%) \\ \hline
+\citeonline{li2026} & PP-OCRv3, EasyOCR e Tesseract & Embalagens de medicamentos & PP-OCRv3 (91,31\% de acurácia de caracteres) \\ \hline
+\citeonline{nagayi2025} & Tesseract, EasyOCR, PaddleOCR e TrOCR & Rótulos de alimentos & Tesseract (CER de 0,912) e menor tempo; PaddleOCR mais lento \\ \hline
+\citeonline{sarmanho2026} & Tesseract, EasyOCR e PaddleOCR & Matrículas de imóveis em português & CER de 0,309, 0,311 e 0,413, sem diferença significativa \\ \hline
+\end{tabularx}
+\fonte{Elaborado pelos autores (2026), a partir dos resumos e, nos estudos de outras fontes, dos textos publicados.}
+\end{quadro}
+
+O estudo mais próximo deste trabalho é o de \citeonline{kapelinski2026}, que avaliaram 14 motores abertos, entre modelos de visão e linguagem e motores de OCR. Em prosa impressa limpa da ESTER-Pt, o PaddleOCR (94,98) e o Tesseract (93,68) ficaram próximos do melhor modelo (97,46), em distância de edição normalizada percentual, com o EasyOCR abaixo (80,81). Nas páginas degradadas, o ruído sal e pimenta afetou todos os motores clássicos (0,8 no Tesseract, 45,2 no EasyOCR, 61,3 no PaddleOCR e 66,4 no docTR), e a rotação separou as ferramentas: Tesseract (48,2), docTR (49,3) e EasyOCR (54,1) caíram, e o PaddleOCR se manteve (79,1). Em CPU, a mediana do tempo por formulário variou de 0,80 s no Tesseract a 10,76 s no PaddleOCR.
+
+\citeonline{sarmanho2026} compararam três ferramentas proprietárias e três abertas em matrículas de imóveis. Entre as abertas, o teste \textit{post hoc} de Nemenyi não indicou diferença significativa de CER, e as ferramentas se distinguiram pela velocidade. \citeonline{neveditsin2025} relataram que o docTR é muito sensível à rotação, enquanto o PaddleOCR apresenta correlações baixas entre os fatores de ruído e o erro, e que o PaddleOCR foi o motor mais lento (14,14 s por imagem, contra 0,63 s do Tesseract).
+
+\subsection{Convergências, divergências e lacuna}
+
+Não há uma ferramenta que vença em todos os materiais. Entre os estudos que ordenam as ferramentas, o Tesseract tem o menor erro em publicações digitalizadas e em rótulos \cite{gomezrey2026,nagayi2025} e o maior em placas, laudos fotografados e matrículas \cite{feng2026,garciaherrera2026,neveditsin2025,sarmanho2026}. O PaddleOCR tem o menor erro entre as ferramentas abertas em placas, recibos e embalagens \cite{feng2026,kasem2026,li2026}. Há convergência quanto à rotação, que prejudica o docTR, o EasyOCR e o Tesseract mais que o PaddleOCR \cite{kapelinski2026,neveditsin2025}, e quanto ao custo do PaddleOCR em CPU \cite{nagayi2025,kapelinski2026}. A triagem recuperou outros 16 estudos comparativos que não atenderam aos dois requisitos de comparabilidade, o que indica que a literatura é mais ampla que o conjunto aqui sintetizado.
+
+Permanece sem resposta, no que foi levantado, a comparação dessas ferramentas por CER e WER em cenário restrito a CPU, com degradações aplicadas de forma idêntica a todas elas e com testes pareados, em páginas de documentos em português. O estudo de \citeonline{kapelinski2026} cobre as degradações, mas com outra métrica, e o de \citeonline{sarmanho2026} usa CER e WER, mas sem degradações controladas. O docTR, em particular, foi avaliado em apenas dois dos nove estudos.
+
+% ========================================================================
+\section{Método}\label{sec:metodo}
+% ========================================================================
+
+\subsection{Desenho do estudo}
+
+O estudo é um experimento controlado, de natureza quantitativa e desenho intrassujeitos: cada página é processada por todas as ferramentas em todas as condições, com as mesmas imagens, a mesma normalização do texto e o mesmo ambiente. Os fatores são a ferramenta (quatro níveis) e a condição da imagem (cinco níveis), e as variáveis de resposta são o CER, o WER e o tempo de processamento por página. Com 40 páginas, o desenho resulta em 800 execuções. O código, a amostra e todas as saídas estão disponíveis em repositório público\footnote{\url{https://github.com/juliacamposfalchi/Trabalho_experimento_IA}}.
+
+\subsection{Dados}
+
+Utilizou-se o DharmaOCR-Benchmark \cite{cardoso2026dharma}, conjunto público de 496 páginas em português do Brasil com transcrição de referência, formado por 363 páginas da ESTER-Pt \cite{santos2023ester}, 50 páginas manuscritas e 83 documentos jurídicos e administrativos. Foi sorteada uma amostra de 40 páginas, com semente 42 e ordem de sorteio fixada sobre todo o conjunto, de modo que a exclusão de uma página apenas desloca as seguintes. Foram excluídas as oito páginas manuscritas que apareceram entre as candidatas sorteadas (identificadores 39, 43, 87, 110, 219, 305, 313 e 345), reconhecidas por inspeção visual, e uma página quase vazia (identificador 214, com referência de oito caracteres), em que o CER é instável.
+
+Como o conjunto não informa a origem de cada página, as páginas foram classificadas em três grupos por regras simples, conferidas visualmente em miniaturas: referência sem quebra de linha, grupo aqui chamado de texto corrido sem quebras (23 páginas, mediana de 5.282 caracteres na referência); documentos reais com termos jurídicos, de doutrina e jurisprudência tributária (10 páginas, mediana de 2.598 caracteres); e demais documentos reais (7 páginas, mediana de 1.235 caracteres). As imagens têm de 0,33 a 22,53 megapixels, com mediana de 2,08, e as referências, de 606 a 10.261 caracteres, com mediana de 3.444. As imagens foram processadas no tamanho original. Em um teste piloto com oito páginas, a redução do maior lado para 2.000 pixels tornou ilegíveis as páginas maiores (o CER do Tesseract em uma delas passou de 0,10 para 1,00), o que levou a manter a resolução original.
+
+\subsection{Ferramentas e ambiente}
+
+O \autoref{qua:ferramentas} descreve as ferramentas. Todas foram usadas com os modelos e parâmetros padrão para o português, sem ajuste fino e sem pré-processamento adicional. A execução ocorreu em um computador com processador Intel Core Ultra 7 165U (14 processadores lógicos) e 31,4 GB de memória, sem GPU, em Windows 11 com WSL2 (Ubuntu 24.04, 23 GB visíveis) e Python 3.12.16. A GPU foi ocultada do ambiente por variável de sistema, e as bibliotecas baseadas em PyTorch utilizaram sete \textit{threads}. As métricas foram calculadas com a biblioteca jiwer 4.0.0, e as degradações, com OpenCV 5.0.0.
+
+\begin{quadro}[!tb]
+\caption{\label{qua:ferramentas}Ferramentas avaliadas, versões e configuração}
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Ferramenta} & \textbf{Versão} & \textbf{Arquitetura} & \textbf{Configuração} \\ \hline
+Tesseract & 5.5.3, via pytesseract 0.3.13 & Análise de página e reconhecedor de linhas com rede recorrente & Modelo \texttt{por}, parâmetros padrão \\ \hline
+EasyOCR & 1.7.2 & Detector CRAFT e reconhecedor CRNN & Idioma \texttt{pt}, saída por linha detectada \\ \hline
+PaddleOCR & 3.7.0, com PaddlePaddle 3.3.1 & Fluxo PP-OCR (detector, classificador de direção e reconhecedor) & Idioma \texttt{pt}, oneDNN desativado \\ \hline
+docTR & 1.1.0 & Detector FAST (\texttt{fast\_base}) e reconhecedor CRNN (\texttt{crnn\_vgg16\_bn}) & Modelos pré-treinados padrão, com páginas assumidas como retas \\ \hline
+\end{tabularx}
+\fonte{Elaborado pelos autores (2026).}
+\end{quadro}
+
+No PaddleOCR, o oneDNN foi desativado porque a versão utilizada apresentou erro de execução em CPU com essa aceleração ativa. O motor Surya estava previsto no código, mas não foi executado.
+
+\subsection{Condições de degradação}
+
+Cada página foi avaliada em cinco condições, e a mesma imagem degradada foi entregue a todas as ferramentas (\autoref{fig:degradacoes}): (a) original; (b) ruído gaussiano aditivo de média zero e desvio padrão de 25 níveis de cinza, na escala de 0 a 255; (c) ruído sal e pimenta em 5\% dos pixels, metade pretos e metade brancos; (d) rotação de 5 graus em torno do centro, com fundo branco e mesmo tamanho de imagem; e (e) redução a 40\% do tamanho, seguida de ampliação ao tamanho original por interpolação bilinear. Os parâmetros foram escolhidos diretamente, sem calibração prévia, e o gerador de números aleatórios teve a semente fixada.
+
+\begin{figure}[!tb]
+\caption{\label{fig:degradacoes}Recorte de uma página da amostra nas cinco condições avaliadas}
+\centering
+\includegraphics[width=\textwidth]{figuras/degradacoes.pdf}
+\fonte{Elaborada pelos autores (2026), a partir da página 0045 do DharmaOCR-Benchmark.}
+\end{figure}
+
+\subsection{Normalização, métricas e tempo}
+
+A saída de cada ferramenta e a transcrição de referência receberam a mesma normalização: forma Unicode NFC e redução de espaços e quebras de linha a um único espaço. O CER e o WER foram calculados conforme a \autoref{eq:cer}. Saídas vazias foram mantidas e resultam em CER e WER iguais a 1,0. O tempo foi medido por página e por condição, em uma única execução, apenas na chamada de reconhecimento, com os modelos carregados uma vez e após uma execução de aquecimento.
+
+Na inspeção dos primeiros resultados, observou-se que algumas páginas aparecem em caixa alta na imagem, enquanto a referência está em caixa mista. Por isso, calcularam-se também o CER e o WER sem distinção entre maiúsculas e minúsculas. Essa análise foi decidida depois de ver os dados e serve apenas para verificar a estabilidade das conclusões. As hipóteses foram testadas nas métricas que distinguem a caixa.
+
+O experimento foi executado em duas sessões na mesma máquina, com 29 páginas na primeira e 11 na segunda, após uma interrupção do ambiente, e o tempo por megapixel foi comparado entre as sessões.
+
+\subsection{Análise estatística}
+
+Para cada ferramenta e condição, calcularam-se a média e a mediana de CER e de WER e o intervalo de confiança de 95\% (IC95\%) da média por \textit{bootstrap} percentílico, com 10.000 reamostragens de páginas \cite{efron1993}. A página é a unidade de análise, como nos testes de \citeonline{rice1995}.
+
+As hipóteses foram testadas com o teste de postos sinalizados de \citeonline{wilcoxon1945}, unilateral e pareado por página, recomendado por \citeonline{demsar2006} para a comparação de dois métodos sobre os mesmos casos. Na H1, compararam-se o CER e o WER do Tesseract e do PaddleOCR com os do EasyOCR na condição original. Na H2, comparou-se, por página, a perda por rotação (métrica na rotação menos métrica no original, indicada por $\Delta$) do Tesseract e do EasyOCR com a do PaddleOCR. Aplicou-se a correção de Bonferroni dentro de cada hipótese, com o valor $p$ multiplicado por quatro (duas comparações em duas métricas). Uma hipótese foi considerada apoiada quando o valor $p$ corrigido foi inferior a 0,05 e o IC95\% da diferença média não incluiu o zero.
+
+A análise por grupo de páginas é descritiva, sem hipótese própria e sem correção entre grupos.
+
+% ========================================================================
+\section{Resultados}\label{sec:result}
+% ========================================================================
+
+\subsection{Execução}
+
+As 800 execuções foram concluídas, em 5,8 horas de processamento somado. Houve saída vazia em 33 execuções (19 do docTR, 13 do Tesseract e 1 do PaddleOCR), distribuídas em 10 páginas. Dessas saídas, 28 ocorreram em cinco imagens de 2.824 por 4.268 pixels, em que o texto ocupa uma faixa pequena da página. O CER não ultrapassou 1,0 em nenhuma execução, e o WER ultrapassou 1,0 em 30 (13 do Tesseract, 7 do docTR, 6 do EasyOCR e 4 do PaddleOCR).
+
+\subsection{Condição original e hipótese H1}
+
+A \autoref{tab:original} apresenta os resultados na condição original. O Tesseract obteve o menor CER médio (0,168) e o menor WER médio (0,280), e o EasyOCR os maiores (0,251 e 0,514). Os intervalos de confiança do CER das quatro ferramentas se sobrepõem em grande parte. As medianas são muito menores que as médias, o que indica distribuições assimétricas, com poucas páginas de erro muito alto (\autoref{fig:dist}). Por página, o Tesseract e o PaddleOCR tiveram o menor CER em 15 páginas cada, o docTR em 7 e o EasyOCR em 3.
+
+\begin{table}[!tb]
+\caption{\label{tab:original}CER e WER na condição original ($n = 40$ páginas)}
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{CER} & \multicolumn{3}{c}{WER} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Ferramenta & Média & IC95\% & Mediana & Média & IC95\% & Mediana \\
+\midrule
+\tabinput{tabelas/original}
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pelos autores (2026).}
+\end{table}
+
+\begin{figure}[!tb]
+\caption{\label{fig:dist}Distribuição do CER por página na condição original (losango: média)}
+\centering
+\includegraphics[width=0.72\textwidth]{figuras/cer_distribuicao.pdf}
+\fonte{Elaborada pelos autores (2026).}
+\end{figure}
+
+A \autoref{tab:hip} reúne os testes das hipóteses. Na H1, o Tesseract teve CER e WER menores que os do EasyOCR. O PaddleOCR teve WER menor que o do EasyOCR, mas o CER não diferiu (diferença média de $-$0,009, com IC95\% de $-$0,078 a 0,062). A H1 foi, portanto, apoiada para o Tesseract nas duas métricas e para o PaddleOCR apenas no WER. Sem distinção de caixa, o CER médio passou a 0,110 no Tesseract, 0,192 no docTR, 0,199 no EasyOCR e 0,201 no PaddleOCR, e as conclusões se mantiveram.
+
+\begin{table}[!tb]
+\caption{\label{tab:hip}Testes de Wilcoxon pareados das hipóteses H1 e H2 ($n = 40$ páginas)}
+\centering\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+Métrica & Comparação & \makecell{Diferença\\média} & \makecell{Diferença\\mediana} & IC95\% da média & \makecell{$p$\\corrigido} \\
+\midrule
+\multicolumn{6}{l}{\textit{H1: condição original}} \\
+\tabinput{tabelas/hipoteses_h1}
+\midrule
+\multicolumn{6}{l}{\textit{H2: perda por rotação de 5 graus}} \\
+\tabinput{tabelas/hipoteses_h2}
+\bottomrule
+\end{tabular}
+\legend{$\Delta$: métrica na rotação menos métrica no original. Valores $p$ unilaterais, com correção de Bonferroni para quatro testes por hipótese.}
+\fonte{Elaborada pelos autores (2026).}
+\end{table}
+
+\subsection{Condições degradadas e hipótese H2}
+
+A \autoref{fig:cond} e a \autoref{tab:cer} apresentam o CER e o WER por condição. O ruído gaussiano alterou pouco o CER de todas as ferramentas (de $-$0,016 no PaddleOCR a $+$0,064 no Tesseract). O ruído sal e pimenta elevou o WER do Tesseract de 0,280 para 0,838 e o do EasyOCR de 0,514 para 0,859, enquanto o do PaddleOCR passou de 0,315 para 0,479. A rotação de 5 graus elevou o CER do EasyOCR de 0,251 para 0,740 e o do docTR de 0,233 para 0,669, contra 0,168 para 0,335 no Tesseract e 0,242 para 0,291 no PaddleOCR. A redução de resolução elevou o CER do EasyOCR a 0,586 e o do Tesseract a 0,500, contra 0,372 no docTR e 0,311 no PaddleOCR. O PaddleOCR apresentou a menor perda média em todas as degradações.
+
+\begin{figure}[!tb]
+\caption{\label{fig:cond}CER e WER médios por ferramenta e condição, com IC95\%}
+\centering
+\includegraphics[width=0.72\textwidth]{figuras/cer_wer_condicao.pdf}
+\fonte{Elaborada pelos autores (2026).}
+\end{figure}
+
+\begin{table}[!tb]
+\caption{\label{tab:cer}CER e WER médios por ferramenta e condição, com IC95\% ($n = 40$ páginas)}
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.82}
+\begin{tabular}{lccccc}
+\toprule
+Ferramenta & Original & \makecell{Ruído\\gaussiano} & \makecell{Sal e\\pimenta} & \makecell{Rotação\\de 5 graus} & \makecell{Baixa\\resolução} \\
+\midrule
+\multicolumn{6}{l}{\textit{CER}} \\
+\tabinput{tabelas/cer_cond}
+\midrule
+\multicolumn{6}{l}{\textit{WER}} \\
+\tabinput{tabelas/wer_cond}
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pelos autores (2026).}
+\end{table}
+
+Na H2 (\autoref{tab:hip}), a perda de CER por rotação do Tesseract foi maior que a do PaddleOCR (diferença média de 0,118, $p$ corrigido de 0,016), e a do EasyOCR também (0,441, $p$ corrigido inferior a 0,001). O mesmo ocorreu no WER. A H2 foi apoiada nas duas métricas. A diferença mediana entre o Tesseract e o PaddleOCR no CER (0,032) é muito menor que a média, o que indica que o efeito se concentra em parte das páginas. Sem distinção de caixa, as conclusões se mantiveram ($p$ corrigido de 0,033 para o Tesseract). O docTR, que não integrava a H2, teve perda média de CER por rotação 0,387 maior que a do PaddleOCR (IC95\% de 0,309 a 0,460), resultado descritivo.
+
+\subsection{Tempo de processamento}
+
+A \autoref{tab:tempo} e a \autoref{fig:tempo} apresentam o tempo. A mediana por página, em todas as condições, foi de 2,1 s no Tesseract, 9,4 s no docTR, 21,6 s no EasyOCR e 57,7 s no PaddleOCR, uma razão de cerca de 27 vezes entre os extremos. As degradações alteraram pouco o tempo. A mediana do tempo por megapixel foi semelhante nas duas sessões de execução (25,9 s e 26,9 s no PaddleOCR, e 0,74 s e 0,85 s no Tesseract).
+
+\begin{table}[!tb]
+\caption{\label{tab:tempo}Tempo de processamento por página em CPU}
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \makecell{Mediana\\original (s)} & \multicolumn{3}{c}{Todas as condições (s)} & \makecell{Mediana por\\megapixel (s)} & \makecell{Total\\(min)} \\ \cmidrule(lr){3-5}
+Ferramenta & & Mediana & Quartis & Máximo & & \\
+\midrule
+\tabinput{tabelas/tempo}
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pelos autores (2026).}
+\end{table}
+
+\begin{figure}[!tb]
+\caption{\label{fig:tempo}Tempo mediano por página (com quartis) e CER médio (com IC95\%) na condição original}
+\centering
+\includegraphics[width=0.72\textwidth]{figuras/tempo_cer.pdf}
+\fonte{Elaborada pelos autores (2026).}
+\end{figure}
+
+\subsection{Análise exploratória por grupo de páginas}
+
+A \autoref{tab:tipo} detalha os resultados por grupo. Nos documentos jurídicos, todas as ferramentas tiveram CER médio de até 0,108 na condição original, e o Tesseract teve o menor (0,026). Nesse grupo, o PaddleOCR teve o maior CER (0,108), mas foi o único a manter o erro sob rotação (0,125, contra 0,580 no docTR e 0,717 no EasyOCR). Nos demais documentos reais, o PaddleOCR teve o menor CER (0,069) e o EasyOCR o maior (0,197). No grupo de texto corrido sem quebras, o CER médio ficou entre 0,254 e 0,362. Esse grupo reúne as páginas de 2.824 por 4.268 pixels com saída vazia e páginas em caixa alta, como a 0393 e a 0463, nas quais o CER de todas as ferramentas ficou entre 0,77 e 0,86.
+
+\begin{table}[!tb]
+\caption{\label{tab:tipo}Resultados médios por grupo de páginas e ferramenta}
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llccccccc}
+\toprule
+ & & \multicolumn{2}{c}{Original} & \multicolumn{4}{c}{CER nas condições degradadas} & \\ \cmidrule(lr){3-4}\cmidrule(lr){5-8}
+Grupo ($n$) & Ferramenta & CER & WER & \makecell{Ruído\\gauss.} & \makecell{Sal e\\pimenta} & Rotação & \makecell{Baixa\\resol.} & \makecell{Tempo\\med. (s)} \\
+\midrule
+\tabinput{tabelas/tipo}
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pelos autores (2026).}
+\end{table}
+
+% ========================================================================
+\section{Discussão}\label{sec:disc}
+% ========================================================================
+
+A H1 foi apoiada em parte. O Tesseract superou o EasyOCR em CER e em WER, e o PaddleOCR apenas em WER. O PaddleOCR teve CER entre 0,81 e 0,97 em cinco páginas de 2.824 por 4.268 pixels, o que eleva sua média e pode explicar a ausência de diferença de CER em relação ao EasyOCR. Essa explicação não foi testada. Quanto à diferença entre as métricas, uma leitura plausível é que o EasyOCR erra poucos caracteres em muitas palavras, o que pesa mais no WER. A proporção de caracteres acentuados nas saídas é compatível com essa leitura: 28,2 por mil caracteres nas referências, 27,6 no Tesseract, 26,2 no PaddleOCR, 20,8 no EasyOCR e 13,0 no docTR, nas 37 páginas com saída de todas as ferramentas. A perda de acentos no docTR, possivelmente ligada ao vocabulário dos modelos pré-treinados, ajuda a entender por que essa ferramenta tem o segundo menor CER e o segundo maior WER na condição original.
+
+A H2 foi apoiada, e o resultado concorda com a literatura. \citeonline{kapelinski2026} relataram queda do Tesseract, do docTR e do EasyOCR sob rotação, com manutenção do PaddleOCR, e \citeonline{neveditsin2025} descreveram o docTR como muito sensível à rotação. No presente estudo, o docTR e o EasyOCR tiveram os maiores aumentos de erro, e o Tesseract perdeu menos que em \citeonline{kapelinski2026}, o que pode decorrer do ângulo aplicado ou da versão do motor. Uma explicação possível está no tratamento geométrico das regiões detectadas: o recorte de caixas alinhadas aos eixos entrega linhas inclinadas ao reconhecedor, ao passo que o recorte de caixas rotacionadas preserva o alinhamento do texto. No docTR, a configuração padrão assume páginas retas, o que é coerente com essa leitura. O experimento não isolou esse fator.
+
+O efeito do ruído também segue o padrão descrito por \citeonline{kapelinski2026}: o ruído gaussiano quase não alterou o erro, e o ruído impulsivo prejudicou todos os motores, sobretudo o Tesseract no WER (de 0,280 para 0,838). A perda com a redução de resolução é coerente com os testes de \citeonline{rice1995}. A concentração do erro em poucas páginas também reproduz o que esses autores observaram.
+
+Quanto à posição relativa, o melhor desempenho do Tesseract na condição original concorda com o estudo em publicações digitalizadas \cite{gomezrey2026} e com o estudo em rótulos \cite{nagayi2025}, e diverge dos estudos em matrículas de imóveis \cite{sarmanho2026} e em placas \cite{feng2026,garciaherrera2026}. A divergência é esperada diante da dependência do material: as páginas deste estudo são, em maioria, texto impresso em coluna única, cenário favorável ao Tesseract. A análise por grupo aponta na mesma direção, pois a ordem das ferramentas mudou entre os documentos jurídicos e os demais documentos reais. Como esses grupos têm 10 e 7 páginas, não se pode afirmar que o desempenho em documentos jurídicos difere do restante.
+
+No tempo, o Tesseract foi o mais rápido e o PaddleOCR o mais lento, em concordância com as medidas em CPU de \citeonline{kapelinski2026}. \citeonline{nagayi2025} e \citeonline{neveditsin2025} relatam a mesma ordem, mas com parte das ferramentas em GPU. A razão observada, de cerca de 27 vezes, é maior que a de \citeonline{kapelinski2026}, de cerca de 13 vezes, e contrasta com \citeonline{sarmanho2026}, em que o PaddleOCR foi mais rápido que o EasyOCR em CPU, o que pode decorrer da desativação do oneDNN, da versão dos modelos e do tamanho das imagens.
+
+Em termos práticos, para quem dispõe apenas de CPU, o Tesseract processou uma página em cerca de 2 s e teve o menor erro em páginas limpas e alinhadas. O PaddleOCR perdeu menos com rotação e baixa resolução, ao custo de cerca de um minuto por página. O docTR ocupou posição intermediária em tempo, mas perdeu acentos e foi sensível à rotação, e o EasyOCR não se destacou em nenhuma condição.
+
+\subsection{Limitações e ameaças à validade}
+
+Quanto à validade de conclusão, a amostra tem 40 páginas e os intervalos de confiança são amplos (de 0,089 a 0,264 no CER do Tesseract), em especial nos grupos da análise exploratória. A análise sem distinção de caixa foi decidida após a coleta e é exploratória.
+
+Quanto à validade interna, as degradações são sintéticas e seus parâmetros não foram calibrados, de modo que as conclusões sobre robustez valem para as intensidades testadas. As 33 saídas vazias, mantidas com erro igual a 1,0, ocorrem sobretudo nas imagens de maior resolução, e o resultado dessas páginas depende de não se ter redimensionado nem recortado a imagem. O tempo foi medido em execução única por página, em duas sessões, com o oneDNN desativado no PaddleOCR. As realizações do ruído dependem da ordem de execução, o que limita a reprodução exata das imagens degradadas.
+
+Quanto à validade de construto, o CER e o WER tratam todos os erros como equivalentes e dependem da ordem em que cada ferramenta devolve o texto, o que penaliza saídas corretas em outra sequência de leitura, e as taxas de erro de ferramentas de avaliação distintas nem sempre são diretamente comparáveis \cite{neudecker2021}. A classificação por grupo foi feita por regras simples, e a página 0336 é duvidosa quanto ao grupo.
+
+Quanto à validade externa, os resultados referem-se a uma única máquina, às versões indicadas e aos modelos padrão, sem ajuste fino. Parte das páginas provém da ESTER-Pt, também usada por \citeonline{kapelinski2026}, de modo que os dados dos dois estudos não são independentes. O estudo não avalia modelos de visão e linguagem, o motor Surya nem texto manuscrito.
+
+A revisão da literatura tem limites: a triagem e a extração foram feitas por um único revisor, com apoio de inteligência artificial, a partir de títulos e resumos, e não do texto completo; as cadeias usadas no Portal da CAPES não foram registradas; a busca complementar não foi sistemática; não houve avaliação formal da qualidade dos estudos; e a síntese foi restrita, por decisão dos autores, aos nove estudos mais diretamente comparáveis ao experimento.
+
+% ========================================================================
+\section{Conclusão}\label{sec:concl}
+% ========================================================================
+
+Este trabalho comparou o Tesseract, o EasyOCR, o PaddleOCR e o docTR, executados em CPU, na extração de texto de 40 páginas em português, por meio de CER e WER, na condição original e sob quatro degradações. Em resposta à questão principal, as ferramentas não tiveram desempenho equivalente, e a ordem entre elas mudou com a degradação. Na condição original, o Tesseract teve o menor CER médio (0,168) e o menor WER médio (0,280), e o EasyOCR os maiores (0,251 e 0,514). A hipótese H1 foi apoiada para o Tesseract nas duas métricas e para o PaddleOCR apenas no WER. A hipótese H2 foi apoiada: a rotação de 5 graus elevou o CER do EasyOCR para 0,740 e o do Tesseract para 0,335, contra 0,291 no PaddleOCR. O docTR, fora da hipótese, também foi fortemente afetado (0,669). O ruído gaussiano teve efeito pequeno, e as demais degradações prejudicaram todas as ferramentas, com menor perda no PaddleOCR. A mediana do tempo por página variou de 2,1 s no Tesseract a 57,7 s no PaddleOCR.
+
+A contribuição do trabalho é um protocolo reprodutível de comparação por CER e WER em cenário restrito a CPU, com intervalos de confiança, testes pareados corrigidos e as 800 saídas de reconhecimento disponíveis para auditoria, que complementa, com outras métricas e outro conjunto de dados, os resultados de \citeonline{kapelinski2026} para o português. As conclusões se limitam a uma amostra pequena, a uma única máquina e às configurações padrão.
+
+Como trabalhos futuros, indicam-se a ampliação da amostra e dos tipos de documento, a calibração das degradações em vários níveis de intensidade, a inclusão do Surya e de modelos de visão e linguagem compactos, a avaliação de uma etapa de correção de inclinação e a medida do uso de memória.
+
+\section*{Declaração de uso de inteligência artificial}
+
+Ferramentas de inteligência artificial generativa foram utilizadas como apoio em quatro frentes: na revisão da literatura, para a triagem dos registros e a seleção dos estudos mais relevantes; na estruturação do trabalho; na compilação dos dados do experimento em tabelas e figuras; e na organização e formatação do texto em LaTeX. O tema, as hipóteses, as questões de pesquisa, os objetivos e as definições de método são dos autores, assim como a execução do experimento, os testes e a revisão do conteúdo final.
+
+\postextual
+\bibliography{referencias}
+
+\end{document}
