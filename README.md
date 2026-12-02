@@ -18,12 +18,18 @@ página, intervalos de confiança por bootstrap e testes de Wilcoxon pareados.
 | `triagem_prisma_ocr.xlsx` | Planilha com toda a triagem, o PRISMA e os resultados |
 | `prisma_fluxo.png` | Diagrama PRISMA |
 | `artigo_ocr_rascunho.txt` | Rascunho do artigo |
+| `artigo/` | Artigo em LaTeX (abnTeX2), com `main.tex`, `referencias.bib`, figuras, tabelas, PDF compilado e scripts que geram tabelas e figuras |
+| `revisao_literatura/exportacoes_wos/` | Exportações da Web of Science (cadeias A, B e C, com resumo) |
+| `revisao_literatura/protocolo_busca_revisado.md` | Cadeias de busca revisadas e registro das buscas na Web of Science |
 | `logs/` | Registros das execuções |
 
 ## Ambiente do experimento
 Intel Core Ultra 7 165U (14 threads lógicos), 31,4 GB de RAM (23 GB visíveis ao WSL2), sem GPU, Windows 11 com
 WSL2 (Ubuntu 24.04), Python 3.12.16. Versões: Tesseract 5.5.3 (pytesseract 0.3.13), EasyOCR 1.7.2,
 PaddleOCR 3.7.0 (paddlepaddle 3.3.1), docTR 1.1.0, jiwer 4.0.0. Semente: 42. Detalhes em `resultados_40pag/ambiente.json`.
+
+## Artigo
+O artigo está em `artigo/main.tex` e compila com XeLaTeX (testado com Tectonic). Para regenerar tabelas e figuras, a partir da raiz: `python artigo/scripts/analise.py`, `python artigo/scripts/tabelas.py` e `python artigo/scripts/figuras.py`.
 
 ## Observações
 - Os scripts usam caminhos do ambiente original (`~/ocrtest/work`); ajuste antes de rodar.
